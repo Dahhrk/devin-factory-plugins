@@ -14,6 +14,8 @@ Create one focused custom subagent profile. Custom subagents are experimental, s
 - Project directory file: `.devin/agents/<name>/AGENT.md`
 - Plugin flat file: `agents/<name>.md`
 - Plugin directory file: `agents/<name>/AGENT.md`
+- Global local flat file on Windows: `%APPDATA%\devin\agents\<name>.md`; local only, not cloud
+- Global local directory file on Windows: `%APPDATA%\devin\agents\<name>\AGENT.md`; local only, not cloud
 
 Use lowercase hyphenated names. Do not use built-in names such as `subagent_explore` or `subagent_general`.
 

@@ -32,6 +32,7 @@ Add `model`, `subagent`, `agent`, `allowed-tools`, `permissions`, or `triggers` 
 
 - `allowed-tools` auto-approves tools; it does not restrict them.
 - Use `permissions.deny` for inline hard blocks.
+- Skill `allowed-tools` and `permissions` apply only inline. A skill running as a subagent uses the subagent profile's tool set.
 - Use `triggers: [user]` when the model must not invoke the skill on its own.
 - Plugin skills are invoked as `/<plugin>:<skill>`.
 

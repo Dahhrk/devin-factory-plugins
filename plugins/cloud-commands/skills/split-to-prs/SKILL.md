@@ -13,7 +13,7 @@ Turn one pile of work into several narrow, reviewable PRs.
 - Do not create branches, commit, push, or open PRs until the user approves the split plan.
 - Never discard user work. No destructive git commands, branch deletion, force-push, or history rewrite without explicit approval for that exact action.
 - Save a recoverable snapshot before moving work.
-- Stage named files or hunks only. Do not use `git add .` or `git add -A`.
+- For slice commits, stage named files or hunks only. Do not use `git add .` or `git add -A`; the isolated temporary-index backup snapshot is the only exception.
 - Keep tightly coupled changes together. Split at real ownership or concern boundaries, not by file count.
 
 ## Inspect
@@ -35,14 +35,23 @@ Prefer independent PRs from the default branch. Stack only when a dependency is 
 
 ## Execute only after approval
 
-If uncommitted work exists, create a recoverable backup ref without changing the working tree:
+If uncommitted work exists, create a recoverable backup ref without changing the working tree or real index. Use a temporary index so untracked files and deletions are included; `git stash create` alone omits untracked files:
 
 ```bash
-SHA=$(git stash create "pre-split")
-if [ -n "$SHA" ]; then
-  git update-ref "refs/backup/pre-split-$(date +%s)" "$SHA"
-fi
+BACKUP_REF="refs/backup/pre-split-$(date +%s)"
+INDEX_FILE=$(mktemp)
+(
+  export GIT_INDEX_FILE="$INDEX_FILE"
+  git read-tree HEAD
+  git add -A
+  TREE=$(git write-tree)
+  COMMIT=$(git commit-tree "$TREE" -p HEAD -m "pre-split snapshot")
+  git update-ref "$BACKUP_REF" "$COMMIT"
+)
+rm -f "$INDEX_FILE"
 ```
+
+If there is no uncommitted work, record `HEAD` as the backup point instead.
 
 For each approved slice:
 

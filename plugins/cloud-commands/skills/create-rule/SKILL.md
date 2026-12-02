@@ -14,7 +14,7 @@ Create the smallest persistent rule that carries the desired behavior. Prefer a 
 - Project rule files: `.devin/rules/<name>.md` with `trigger` frontmatter.
 - Project personal rule: `AGENTS.local.md`, gitignored.
 - Plugin rule: `rules/<name>.md` inside the plugin, or plugin-root `AGENTS.md` when truly always-on.
-- Global local rule on Windows: `%APPDATA%\devin\AGENTS.md` or `%APPDATA%\devin\rules\<name>.md`; local only, not cloud.
+- Global local rule on Windows: `%APPDATA%\devin\AGENTS.md`, or `~/.devin/rules/<name>.md` for one-file-per-rule global rules; both are local only, not cloud.
 
 For cloud sessions, use committed project rules or Git-distributed plugin rules. Local user rules do not exist in the cloud VM.
 
