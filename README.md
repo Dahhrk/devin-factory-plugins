@@ -1,7 +1,7 @@
 # Dark factory Devin plugins
 
 The dark factory's own [Devin plugin](https://docs.devin.ai/product-guides/plugins)
-marketplace: one repo, one meta-plugin, three plugins.
+marketplace: one repo, one meta-plugin, four required plugins.
 
 Devin discovers [Agent Skills](https://docs.devin.ai/product-guides/skills) from
 `.agents/skills/`, `.devin/skills/`, `.cursor/skills/` and friends in a repo, and
@@ -13,10 +13,11 @@ Cursor integration.
 
 | Plugin | What it is |
 |:--|:--|
-| `dark-factory-pack` (root) | Meta-plugin. Installing it pulls the three below. |
+| `dark-factory-pack` (root) | Meta-plugin. Installing it pulls the four required plugins below. |
 | [`factory-baseline`](plugins/factory-baseline) | Factory house rules: draft-PR-only checklist, Done means + Keep handoff, no-secrets-in-kitchen screen. |
 | [`pstack`](plugins/pstack) | Conversion of the public MIT [pstack](https://github.com/cursor/plugins/tree/main/pstack) Cursor plugin (poteto-mode, `principle-*`, verification authoring, review workflows). |
 | [`cursor-team-kit`](plugins/cursor-team-kit) | Conversion of the public MIT [cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) Cursor plugin (`deslop`, `verify-this`, `control-cli`, `control-ui`, PR/CI helpers). |
+| [`cloud-commands`](plugins/cloud-commands) | Devin-native cloud workflow commands: PR autopilot, loop routing, shell passthrough, PR splitting, and extensibility authoring. |
 | [`lua-kit`](plugins/lua-kit) | GMod Lua bar (poteto EXIT, net, Derma, rg gate). Twin of plug-factory `lua-kit`. |
 
 Skills resolve as `/<plugin>:<skill>`, e.g. `/cursor-team-kit:deslop`,
@@ -49,17 +50,18 @@ Cloud sessions — an admin adds one required entry under
 ```
 
 Required plugins install recursively, so requiring `dark-factory-pack` brings
-`factory-baseline`, `pstack`, and `cursor-team-kit` with it. `optionalPlugins`
-do **not** auto-install - they are opt-in offers, and `lua-kit` is listed as
+`factory-baseline`, `pstack`, `cursor-team-kit`, and `cloud-commands` with it.
+`optionalPlugins` do **not** auto-install - they are opt-in offers, and `lua-kit` is listed as
 the example. Seat language kits per repo with `/factory-baseline:seat-kit`
 (or let `factory-init` do it during bootstrap); it reads `kits.json` at this
 repo's root for the extension-to-kit map. Cloud sessions only get kits from
 the org manifest (org-wide, admin action) - per-repo plugin requirements do
 not exist.
 
-Devin Cloud supports rules, skills, hooks (except `session_start` / `session_end`),
-and MCP servers. Subagents (`agents/`) are CLI/Desktop-only today, so the ported
-`agents/` trees are inert in cloud sessions.
+Devin Cloud supports rules, skills, hooks (except `SessionEnd`), and MCP
+servers. Plugin hooks in cloud sessions are best effort and fail open. Subagents
+(`agents/`) are CLI/Desktop-only today, so the ported `agents/` trees are inert
+in cloud sessions.
 
 ## Validate
 

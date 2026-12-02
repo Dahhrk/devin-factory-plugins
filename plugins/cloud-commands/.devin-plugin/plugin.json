@@ -1,0 +1,16 @@
+{
+  "name": "cloud-commands",
+  "version": "0.1.0",
+  "description": "Devin-native portable workflow commands for cloud sessions: PR autopilot, recurrence routing, shell passthrough, PR splitting, and extensibility authoring",
+  "author": {
+    "name": "Dark factory"
+  },
+  "license": "MIT",
+  "keywords": [
+    "devin",
+    "cloud",
+    "commands",
+    "workflow",
+    "automation"
+  ]
+}
