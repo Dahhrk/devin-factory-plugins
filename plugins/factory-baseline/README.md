@@ -20,9 +20,10 @@ runs under, regardless of repo.
 - `rules/human-authorship.md` — everything ships under the human's GitHub
   account: human git author, no AI trailers/footers/co-author lines, PRs via
   the human's `gh` token where available.
-- `rules/professional-commits.md` — the commit/PR message craft:
-  Conventional Commits, imperative subjects, why-not-what bodies, ordered
-  commit stories, no scratchpad history.
+- `rules/professional-commits.md` — the written craft for commits, PRs,
+  comments, and docs: Conventional Commits, imperative subjects,
+  why-not-what bodies, ordered commit stories, no scratchpad history, no AI
+  voice, no em dashes on any written surface.
 - `skills/` — `factory-pass` (sweep an existing codebase to spec),
   `factory-status` (what's open/plated across the fleet),
   `session-retro` (mine a session for encodable lessons),
